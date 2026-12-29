@@ -1,0 +1,57 @@
+"""Check the installable skill without using real footage, accounts, or FFmpeg."""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+SKILL = Path(__file__).resolve().parents[1] / 'skills/xiyou-antifraud-short-drama'
+spec = importlib.util.spec_from_file_location('preflight', SKILL / 'scripts/check_preflight.py')
+preflight = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(preflight)
+
+
+class ApprovalTests(unittest.TestCase):
+    def test_templates_start_unapproved(self):
+        templates = SKILL / 'assets/templates'
+        config = json.loads((templates / 'project.json').read_text(encoding='utf8'))
+        for key in preflight.SECTIONS:
+            self.assertEqual(config['开拍前确认'][key], '待确认')
+        self.assertIsNone(config['费用范围']['即梦累计报价上限'])
+        self.assertIsNone(config['时长硬上限秒'])
+        self.assertTrue(config['人工阶段审核'])
+        with self.assertRaises(ValueError):
+            preflight.inspect(templates / '开拍前确认.md')
+
+    def test_replacements_and_batch_scope(self):
+        def digest(path, sound):
+            return hashlib.sha256(path.read_bytes()).hexdigest()
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(preflight, 'media_sha', digest):
+            folder = Path(tmp)
+            sheet = folder / 'review.md'
+            content = """# 测试
+临时批次 v01
+## 重要帧
+![开场](frame.png)
+## 人物形象
+![角色](role.png)
+## 声音
+[试听](<sample A.wav>)
+"""
+            sheet.write_text(content, encoding='utf8')
+            for file in ('frame.png', 'role.png', 'sample A.wav'):
+                (folder / file).write_bytes(file.encode())
+            records = preflight.inspect(sheet)
+            self.assertEqual(set(preflight.compare(records, records)), set(preflight.SECTIONS))
+            records['声音'].update(状态='已确认', 确认依据='模拟测试')
+            self.assertEqual(set(preflight.compare(preflight.inspect(sheet), records)), {'重要帧', '人物形象'})
+            for item in records.values():
+                item.update(状态='已确认', 确认依据='模拟测试')
+            self.assertFalse(preflight.compare(preflight.inspect(sheet), records))
+            (folder / 'sample A.wav').write_bytes(b'replaced')
+            self.assertEqual(set(preflight.compare(preflight.inspect(sheet), records)), {'声音'})
+            sheet.write_text(content.replace('v01', 'v02'), encoding='utf8')
+            self.assertEqual(set(preflight.compare(preflight.inspect(sheet), records)), set(preflight.SECTIONS))

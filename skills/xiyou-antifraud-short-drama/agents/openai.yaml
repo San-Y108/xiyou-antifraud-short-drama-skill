@@ -1,4 +1,4 @@
 interface:
-  display_name: "西游反诈全自动短剧"
-  short_description: "只给诈骗类型即可全流程制作，必需技能自动补齐，AI审稿选片直到交付竖屏成片"
-  default_prompt: "使用 $xiyou-antifraud-short-drama，诈骗类型：冒充熟人借钱。按默认全自动方案制作到最终MP4，自行审稿、选片和返工，不逐阶段等我确认。"
+  display_name: "西游反诈竖屏短剧"
+  short_description: "核实案例、编剧分镜，确认重要帧、人物形象与声音后制片，复验声线、口型、屏幕和字幕"
+  default_prompt: "使用 $xiyou-antifraud-short-drama 制作西游反诈短剧。先给我看重要帧、人物形象并试听声音，等我确认三项后再按授权生成视频。"
