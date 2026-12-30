@@ -25,6 +25,25 @@ class ApprovalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             preflight.inspect(templates / '开拍前确认.md')
 
+    def test_keep_original_performance_and_evidence(self):
+        templates = SKILL / 'assets/templates'
+        config = json.loads((templates / 'project.json').read_text(encoding='utf8'))
+        self.assertEqual(config['逐秒分镜']['状态'], '待确认')
+        self.assertEqual(config['正戏画面']['拍摄'], '即梦')
+        self.assertFalse(config['正戏画面']['默认修改画内内容'])
+        self.assertIn('即梦', config['文字方式'])
+        self.assertNotIn('后期贴', config['文字方式'])
+        clips = json.loads((templates / 'clips.json').read_text(encoding='utf8'))['片段']
+        self.assertTrue(clips)
+        for clip in clips:
+            self.assertNotIn('待后期文字', clip)
+            self.assertEqual(clip['原段验收'], '待验收')
+            self.assertIn('screen-text.csv', clip['画内证据原文'])
+            for name in ('即梦原段文件', '源入出点', '成片位置', '必要剪接'):
+                self.assertIsNone(clip[name])
+        header = (templates / 'screen-text.csv').read_text(encoding='utf8').strip().split(',')
+        self.assertTrue({'原镜号', '即梦原段', '准确正文', '原段读回'} <= set(header))
+
     def test_neon_scope_and_limit(self):
         config = json.loads((SKILL / 'assets/templates/project.json').read_text(encoding='utf8'))
         self.assertEqual(config['创意决策执行者'], 'Codex')

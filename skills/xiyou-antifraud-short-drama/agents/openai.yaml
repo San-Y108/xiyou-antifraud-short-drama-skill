@@ -1,4 +1,4 @@
 interface:
   display_name: "西游反诈竖屏短剧"
   short_description: "Codex 负责西游反诈剧制作与复审，逐人配对图音、及时留档并保持跨集一致"
-  default_prompt: "使用 $xiyou-antifraud-short-drama，沿用已定形象和声线，出图即留档。Jcode Neon 只做分镜与片中语言，最高 High。先给我看重要帧，再每人一组展示本人图与试听，等我确认三项后再按授权生成视频。"
+  default_prompt: "使用 $xiyou-antifraud-short-drama，沿用已定形象和声线，出图即留档。Jcode Neon 只做分镜与片中语言，最高 High。先审逐秒分镜，再看重要帧和逐人配对的本人图与试听。三项确认后按授权交即梦拍完整表演。Codex 选段、裁首尾、顺接、做声音字幕和验收，不擅自贴图或改动正戏。"
