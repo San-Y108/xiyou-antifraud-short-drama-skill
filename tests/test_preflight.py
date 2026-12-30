@@ -25,6 +25,17 @@ class ApprovalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             preflight.inspect(templates / '开拍前确认.md')
 
+    def test_neon_scope_and_limit(self):
+        config = json.loads((SKILL / 'assets/templates/project.json').read_text(encoding='utf8'))
+        self.assertEqual(config['创意决策执行者'], 'Codex')
+        self.assertEqual(config['制作执行者'], 'Codex')
+        jcode = config['Jcode']
+        self.assertEqual(jcode['仅负责'], ['分镜', '视频内容语言'])
+        self.assertEqual(jcode['思考上限'], 'high')
+        self.assertTrue(jcode['重试遵守上限'])
+        self.assertEqual(jcode['允许型号'], ['gemini-4-neon-low', 'gemini-4-neon-medium', 'gemini-4-neon-high'])
+        self.assertEqual(list(config['思考档位']), ['快速推理', '深度推理', '高深度推理'])
+
     def test_replacements_and_batch_scope(self):
         def digest(path, sound):
             return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -36,10 +47,12 @@ class ApprovalTests(unittest.TestCase):
 临时批次 v01
 ## 重要帧
 ![开场](frame.png)
-## 人物形象
-![角色](role.png)
-## 声音
-[试听](<sample A.wav>)
+## 人物与声音
+### 八戒
+**形象** 沿用
+![八戒](role.png)
+**声音** 演示编号
+[试听八戒 · 第一次](<sample A.wav>)
 """
             sheet.write_text(content, encoding='utf8')
             for file in ('frame.png', 'role.png', 'sample A.wav'):

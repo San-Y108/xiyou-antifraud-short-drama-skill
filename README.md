@@ -1,4 +1,4 @@
-# 西游反诈竖屏短剧 Skill v3.1.0
+# 西游反诈竖屏短剧 Skill v3.2.0
 
 从真实案例和西游原著出发，制作国风三维反诈动画。可直接[阅读技能](skills/xiyou-antifraud-short-drama/SKILL.md)，也可打开[完整协作项目与角色库](https://github.com/San-Y108/xiyou-antifraud-studio)。
 
@@ -6,8 +6,9 @@
 
 **生成任何视频前，先让用户看重要帧和人物形象，试听每位角色的声音。** 用[一份 Markdown](skills/xiyou-antifraud-short-drama/assets/templates/开拍前确认.md)展示本批实图和样音，包括复用项。三项明确确认后才能试拍、批量生成或补拍，免费试生成同样适用。同批确认过的材料未变时无需重问，变更只核对受影响项。
 
-- Jcode 的 Gemini 4 Neon 负责剧本与分镜。校字用快速推理，常规改稿用深度推理，复杂因果用高深度推理，多轮难解时用极限深度。
-- Codex 按定稿制片。时长和预算按当批要求，旧版的免审流程、固定时限和默认额度均已取消。授权与发布分开核实。
+- Codex 统筹选题、调研、故事结构、审查、制片、技术提示词、送审、素材归档、后期与验收。Jcode 只负责分镜和视频内容语言，包括对白、旁白、画面文字与片头片尾文案。已有定稿直接沿用，只合并委托缺项或需修改的镜号。Jcode 只用 Gemini 4 Neon。思考上限为 High（高深度推理），禁用极限深度（xhigh），返修与重试也适用。此限制不改变 Codex 的模型选择。
+- 出图后立即[保存每版造型和独立样音](skills/xiyou-antifraud-short-drama/references/production-and-budget.md#逐人留档)。先显示重要帧，再逐人展示本人图及试听。全系列沿用已定形象和声线。
+- 时长和预算按当批要求，授权与发布分开核实。
 - 交付前按[声画复验](skills/xiyou-antifraud-short-drama/references/series-continuity.md)连听同角、逐句看嘴、核对字幕换条。手机亮屏显示可读内容，转背撤字，不用马赛克或糊块遮错。
 
 ## 安装
